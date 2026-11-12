@@ -1,0 +1,75 @@
+title = "Piotr Koronczok"
+baseURL = 'https://triplo098.github.io/'
+
+locale = 'en-gb'
+enableEmoji = true
+theme = "hugo-blog-awesome"
+
+[services]
+  [services.googleAnalytics]
+    id = ''
+  [services.disqus]
+    shortname = ''
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[menu]
+  [[menu.main]]
+    pageRef = "/"
+    name = 'Home'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    pageRef = "posts"
+    name = 'Posts'
+    url = '/posts/'
+    weight = 20
+  [[menu.main]]
+    pageRef = "pages/about"
+    name = 'About'
+    url = '/pages/about/'
+    weight = 30
+
+[params]
+  sitename = "Piotr Koronczok"
+  defaultColor = "dark"            # dark, light or auto
+  description = "Embedded projects and experiments"
+  mainSections = ['posts']
+  toc = true
+  tocOpen = false
+  goToTop = true
+  dateFormat = "2 January 2006"
+  rssFeedDescription = "summary"   # or "full"
+
+  [params.author]
+    avatar = "avatar.jpg"          # file goes in assets/; skipped silently if missing
+    intro = "Maker projects, written up as I build them."
+    name = "Piotr Koronczok"
+    description = "Short line about you, shown on the home page."
+
+  [params.webmanifest]
+    name = "sitename"
+    short_name = "sitename"
+    start_url = "/"
+    theme_color = "#434648"
+    background_color = "#fff"
+    display = "standalone"
+
+  [params.browserconfig]
+    TileColor = "#2d89ef"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/triplo098"
+
+  [[params.socialIcons]]
+    name = "Rss"
+    url = "/index.xml"
