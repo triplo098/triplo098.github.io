@@ -3,7 +3,7 @@ date = '2026-11-12T15:27:07+01:00'
 draft = true
 title = 'Repair >> Replace'
 description = 'How a broken projector screen teaches embedded?'
-tags = ['esp32', 'zephyr', 'embedded']
+tags = ['3D modeling', 'zephyr', 'embedded', 'reverse engineering']
 categories = ['projects']
 +++
 
@@ -58,10 +58,12 @@ After quite a few iterations of mechanical design and a bit of code tweaking it 
 
 
 
+
 ## Conclusions
+At the end we have a working solution to a real-life problem, that's great! But there is more to it. This project aimed specifically to expose to unknown and it did indeed. Technically it wasn't a "hard" problem but for sure interesting and one that broadened my perspective. Going from "I have no idea how this can work", through understanding that I can do it to finally doing it is greatly rewarding concept. Thanks for sticking by! 🖥️
 
 ## AI note
-
+For this project AI model (Claude Sonnet 5.5) was used only for research purposes, not for writing nor for analysis of any code.
 
 
 ### Credits
