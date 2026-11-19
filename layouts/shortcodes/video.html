@@ -1,0 +1,41 @@
+{{- $src := .Get "src" -}}
+{{- $id := printf "video-%d" now.UnixNano -}}
+
+<div class="video-wrapper">
+  <video 
+    id="{{ $id }}"
+    controls 
+    playsinline 
+    width="100%"
+    preload="metadata"
+    src="{{ $src }}">
+  </video>
+</div>
+
+<script>
+(function() {
+  const video = document.getElementById("{{ $id }}");
+  if (!video) return;
+
+  // Wait until the video has loaded metadata
+  video.addEventListener("loadeddata", function() {
+    // Seek a tiny bit into the video (0.1s) to avoid black frames
+    video.currentTime = 0.1;
+  }, { once: true });
+
+  video.addEventListener("seeked", function() {
+    // Create a canvas and draw the current frame
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Set the drawn frame as the poster
+    video.poster = canvas.toDataURL("image/jpeg", 0.85);
+
+    // Optional: reset to the beginning
+    video.currentTime = 0;
+  }, { once: true });
+})();
+</script>
