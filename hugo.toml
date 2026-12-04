@@ -1,4 +1,4 @@
-title = "Piotr Koronczok"
+title = "triplo"
 baseURL = 'https://triplo098.github.io/'
 
 locale = 'en-gb'
@@ -39,7 +39,7 @@ theme = "hugo-blog-awesome"
     weight = 30
 
 [params]
-  sitename = "Piotr Koronczok"
+  sitename = "triplo"
   defaultColor = "dark"            # dark, light or auto
   description = "Embedded projects and experiments"
   mainSections = ['posts']
@@ -52,7 +52,7 @@ theme = "hugo-blog-awesome"
   [params.author]
     avatar = "avatar.jpg"          # file goes in assets/; skipped silently if missing
     intro = "Maker projects, written up as I build them."
-    name = "Piotr Koronczok"
+    name = "triplo"
     description = "Short line about you, shown on the home page."
 
   [params.webmanifest]

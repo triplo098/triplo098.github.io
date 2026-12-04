@@ -1,14 +1,18 @@
+
 {{- $src := .Get "src" -}}
-{{- $id := printf "video-%d" now.UnixNano -}}
+{{- $poster := .Get "poster" -}}
+{{- $id := printf "video-%d" .Ordinal -}}
 
 <div class="video-wrapper">
-  <video 
+  <video
     id="{{ $id }}"
-    controls 
-    playsinline 
+    controls
+    playsinline
+    muted
     width="100%"
-    preload="metadata"
-    src="{{ $src }}">
+    preload="auto"
+    {{ with $poster }}poster="{{ . | safeURL }}"{{ end }}
+    src="{{ $src | safeURL }}">
   </video>
 </div>
 
@@ -17,25 +21,50 @@
   const video = document.getElementById("{{ $id }}");
   if (!video) return;
 
-  // Wait until the video has loaded metadata
-  video.addEventListener("loadeddata", function() {
-    // Seek a tiny bit into the video (0.1s) to avoid black frames
-    video.currentTime = 0.1;
-  }, { once: true });
+  // Autoplay when video enters the viewport
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        video.play().catch(err => {
+          console.log("Playback prevented:", err);
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, {
+    threshold: 0.5
+  });
+
+  observer.observe(video);
+
+  {{ if not $poster }}
+  // Generate thumbnail automatically
+  function captureFrame() {
+    video.currentTime = Math.min(1.0, (video.duration || 2) / 2);
+  }
 
   video.addEventListener("seeked", function() {
-    // Create a canvas and draw the current frame
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
 
-    // Set the drawn frame as the poster
-    video.poster = canvas.toDataURL("image/jpeg", 0.85);
+      canvas.getContext("2d").drawImage(
+        video, 0, 0, canvas.width, canvas.height
+      );
 
-    // Optional: reset to the beginning
-    video.currentTime = 0;
+      video.poster = canvas.toDataURL("image/jpeg", 0.85);
+    } catch (err) {
+      console.error("Thumbnail generation failed:", err);
+    }
   }, { once: true });
+
+  if (video.readyState >= 2) {
+    captureFrame();
+  } else {
+    video.addEventListener("loadeddata", captureFrame, { once: true });
+  }
+  {{ end }}
 })();
 </script>

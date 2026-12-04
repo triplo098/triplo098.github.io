@@ -16,7 +16,7 @@ You know those projectors screens that you pull down and then they lock and you'
 ## An Idea
 Firstly, there was and idea about a purely mechanical fix, but it seemed like there's more interesting way of not only fixing but improving the screen. 
 
-Few days before that I watched a [video from hoff._world](https://www.youtube.com/watch?v=-LxaNQjBn_s) (🫶) about IR remote control, and is seemed like an interesting idea to tackle since there is a remote anyway to controll the projector. So the plan was: add motor to the screen and control it with an IR remote.
+Few days before that I watched a [video by hoff._world](https://www.youtube.com/watch?v=-LxaNQjBn_s) (🫶) about IR remote control, and is seemed like an interesting idea to tackle since there is a remote anyway to controll the projector. So the plan was: add motor to the screen and control it with an IR remote.
 
 ## Execution
 There exists an Arduino library - [IRemote](https://github.com/Arduino-IRremote/Arduino-IRremote) - that would be a great solution for the job. But using a option like this would be too easy/boring especially that I wanted to learn something new. Seemed like a perfect opportunity to get my hand on [Zephyr](https://www.zephyrproject.org/). After setting up an enviroment (and small restocking, because it's always nice to have an additional board🫣). I started to research how to solve my problem. At the beginning I had no idea how the remote is communicating with the receiver, but small search drove my attention to the NEC protocol. 
@@ -53,24 +53,12 @@ It consisted of combining:
 ![mess_on_the_desk](mess_on_the_desk.jpg)
 *Messy desk in the process of assembly*
 
-## Effect
-After quite a few iterations of mechanical design and a bit of code tweaking it came to life!    
+## Final effect
+After quite a few iterations of mechanical design, reprinting the part and a bit of code tweaking, it came to life!    
 
-
+{{< video src="projector_screen_demo.mp4" >}}
+*Working demo with 4x speed*
 
 
 ## Conclusions
 At the end we have a working solution to a real-life problem, that's great! But there is more to it. This project aimed specifically to expose to unknown and it did indeed. Technically it wasn't a "hard" problem but for sure interesting and one that broadened my perspective. Going from "I have no idea how this can work", through understanding that I can do it to finally doing it is greatly rewarding concept. Thanks for sticking by! 🖥️
-
-## AI note
-For this project AI model (Claude Sonnet 5.5) was used only for research purposes, not for writing nor for analysis of any code.
-
-
-### Credits
-
-
-> A quote
-
-A footnote reference.[^1]
-
-[^1]: The footnote text appears at the bottom of the page.
