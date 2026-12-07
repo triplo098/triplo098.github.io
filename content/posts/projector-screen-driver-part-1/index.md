@@ -2,27 +2,29 @@
 date = '2026-11-12T15:27:07+01:00'
 draft = true
 title = 'Repair >> Replace'
-description = 'How a broken projector screen teaches embedded?'
+description = 'How a broken projector screen teaches embedded systems?'
 tags = ['3D modeling', 'zephyr', 'embedded', 'reverse engineering']
 categories = ['projects']
 +++
 
 ## Problem description
-You know those projectors screens that you pull down and then they lock and you're ready to watch your favourite series or a movie? Yep, simple thing, but one day it broke, since it wasn't staying in the default position. So obsioulsy I thought that it's something to fix, instead of buying a new one. So, the question is how? 
+You know those manual projectors screens that you pull down, and then they lock into place, and you're ready to watch your favourite show or a movie? Simple mechanism, but one day it broke, since it wasn't staying in the down position. Naturally, my first instinct was to fix it rather than but a new one. The only question was how? 
 
 ![projector_screen_driver_wiki](projector_screen_driver_wiki.jpeg)
 *Example of such projector screen; photo by mailer_diablo, self-taken (unmodified), licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Source](https://commons.wikimedia.org/w/index.php?curid=525127).*
 
-## An Idea
-Firstly, there was and idea about a purely mechanical fix, but it seemed like there's more interesting way of not only fixing but improving the screen. 
+## An idea
+At first, there was and idea for a purely mechanical fix, but it seemed like there's more interesting way of not only repairing but upgrading the screen. 
 
-Few days before that I watched a [video by hoff._world](https://www.youtube.com/watch?v=-LxaNQjBn_s) (🫶) about IR remote control, and is seemed like an interesting idea to tackle since there is a remote anyway to controll the projector. So the plan was: add motor to the screen and control it with an IR remote.
+A few days earlier, I had watched a [video by hoff._world](https://www.youtube.com/watch?v=-LxaNQjBn_s) (🫶) about IR remote control, and is seemed like an interesting idea to tackle since there is a remote anyway to controll the projector. So the new plan was: add a motor to the screen and control it via an IR remote.
 
 ## Execution
-There exists an Arduino library - [IRemote](https://github.com/Arduino-IRremote/Arduino-IRremote) - that would be a great solution for the job. But using a option like this would be too easy/boring especially that I wanted to learn something new. Seemed like a perfect opportunity to get my hand on [Zephyr](https://www.zephyrproject.org/). After setting up an enviroment (and small restocking, because it's always nice to have an additional board🫣). I started to research how to solve my problem. At the beginning I had no idea how the remote is communicating with the receiver, but small search drove my attention to the NEC protocol. 
+There exists an Arduino library - [IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) - that would have been a great solution for ththis. However, taking the easy route felt a bit boring, especially since I wanted to learn something new. This seemed like a perfect opportunity to get my hands on [Zephyr](https://www.zephyrproject.org/). 
+
+After setting up my enviroment (and doing a little hardware restocking, because it's always nice to have an extra dev board lying around 🫣), I started researching how to solve my problem. At first, I had no idea how the remote is communicating with the receiver, but a bit of digging pointed me toward **the NEC protocol**. 
 
 ### Decoding
-To be sure I hooked up an IR receiver to power and logic analyzer and here you go: 
+To be sure I hooked an IR receiver up to power and logic analyzer and got this: 
 
 ![IR_remote_logic_analyzer](IR_remote_logic_analyzer.png)
 *Captured frame*
@@ -30,28 +32,28 @@ To be sure I hooked up an IR receiver to power and logic analyzer and here you g
 ![NEC_frame_reference](NEC_frame_reference.png)
 *Reference frame from [NEC IR Protocol Datasheet](https://github-wiki-see.page/m/CoreELEC/remotes/wiki/08.-NEC-IR-Protocol-Datasheet)*
 
-Yep, looked like NEC frame (inverted) so, yeah, that's something!
+Sure enough, it looked like an inverted NEC frame - so, that's something!
 
-Exactly the format of the frame was:
+Specifically, the frame format was:
 ```
 start | address low | address high | command | command inverted
 ```
 
-So now the question how to decode this frame on using Zephyr? There was a good and a bad news: there is a [driver](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/input/input_vs1838b.c) included in Zephyr that does the decoding of NEC packet, but it didn't support the extended version of the frame (which was my case). So I needed to have a deeper look into that.
+Next question: how to decode this frame on using Zephyr? I ran into some good and some bad news. The good news was that Zephyr already includes a[driver](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/input/input_vs1838b.c) for the NEC packet decoding. The bad new was that it didn't support the **extended** version of the frame (which was my case). So I needed to have a deeper look into that.
 
 ### Zephyr PR
-This resulted in a modified version of the driver with my own implementation of NEC extended packet decoding. Even decided to create a [PR](https://github.com/zephyrproject-rtos/zephyr/pull/116308) with that enhacement! Unfortunately the PR got stale 😢.
+This led me to modify the driver with my own implementation of NEC extended packet decoding. I even decided to submit a [PR](https://github.com/zephyrproject-rtos/zephyr/pull/116308) with that enhacement! Unfortunately the PR went stale 😢.
 
-But more important was the fact that the decoding worked, so I was ready to assemble all of the parts!
+More importantly, though, the decoding worked, which meant I was finnaly ready to all the pieces together.
 
 ## Putting everyting together
-It consisted of combining: 
-- `electronics`: mcu board + step-down regulator + stepper motor driver + stepper motor (which I took from an old Ender 3 Pro 🫡).
-- `code`: [commit](https://github.com/triplo098/zephyr) with customized IR decoding and [main application](https://github.com/triplo098/projector_screen_driver) logic with motor driving etc.  
-- `mechanical assembly`: completely custom mount for the stepper motor with gears assembly designed for the projector screen frame. A big, big shout-out to my mate who designed and printed everyting 💚.
+The final build combined three main parts: 
+- `electronics`: mcu board + step-down regulator + stepper motor driver + stepper motor (salvaged from an old Ender 3 Pro 🫡).
+- `code`: [commit](https://github.com/triplo098/zephyr) with customized IR decoding and the [main application](https://github.com/triplo098/projector_screen_driver) logic for motor control. 
+- `mechanical assembly`: completely custom stepper motor mount and gear assembly designed for the projector screen's housing. A huge shout-out to my mate who designed and 3D-printed everyting 💚.
 
 ![mess_on_the_desk](mess_on_the_desk.jpg)
-*Messy desk in the process of assembly*
+*Messy desk during the assembly process*
 
 ## Final effect
 After quite a few iterations of mechanical design, reprinting the part and a bit of code tweaking, it came to life!    
@@ -61,4 +63,6 @@ After quite a few iterations of mechanical design, reprinting the part and a bit
 
 
 ## Conclusions
-At the end we have a working solution to a real-life problem, that's great! But there is more to it. This project aimed specifically to expose to unknown and it did indeed. Technically it wasn't a "hard" problem but for sure interesting and one that broadened my perspective. Going from "I have no idea how this can work", through understanding that I can do it to finally doing it is greatly rewarding concept. Thanks for sticking by! 🖥️
+In the end, we have a working solution to an real-life problem, which is great on its own! But there is more to it, the real win was the process itself. This project aimed specifically to expose to unknown and it did indeed. Technically it wasn't an overly "hard" problem, but for sure an interesting one that broadened my perspective and skillset. 
+
+Going from "I have no idea how this works", to figuring out how to approach it, to actually building it is a deeply rewarding feeling. Thanks for reading! 🖥️
