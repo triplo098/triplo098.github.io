@@ -51,9 +51,9 @@ theme = "hugo-blog-awesome"
 
   [params.author]
     avatar = "avatar.jpg"          # file goes in assets/; skipped silently if missing
-    intro = "Maker projects, written up as I build them."
+    intro = "Maker projects"
     name = "triplo"
-    description = "Short line about you, shown on the home page."
+    description = "written up as I build them"
 
   [params.webmanifest]
     name = "sitename"
