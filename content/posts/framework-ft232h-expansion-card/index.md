@@ -46,6 +46,9 @@ Here are some example applications for the card:
 
 
 #### I2C light sensor
+{{< video src="i2c_demo.mp4" >}}
+*I2C demo - [LTR-303 Light Sensor](https://www.adafruit.com/product/5610)*
+
 
 #### UART bridge
 {{< video src="uart_demo.mp4" >}}
