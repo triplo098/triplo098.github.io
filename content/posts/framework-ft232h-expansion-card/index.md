@@ -32,7 +32,7 @@ Framework provided a reference desings on their [GitHub](https://github.com/Fram
 ![usb_to_multipurpose_with_case](usb_to_multipurpose_with_case.png)
 *Render of an expansion card*
 
-## Demo
+## Demos
 
 Putting everything together was a great milestone in the process since I was working on the board for a few months. Seeing something like this comming to life was just incredible!
 
@@ -53,6 +53,12 @@ Here are some example applications for the card:
 #### UART bridge
 {{< video src="uart_demo.mp4" >}}
 *UART demo - sent command to start LED blinking*
+
+
+#### SPI eink display
+{{< video src="spi_demo.mp4" >}}
+*Eink display driven by SPI*
+
 
 ## Repo
 The technical part of the project is available in the [repo](https://github.com/triplo098/USB-to-Multipurpose-Framework-Expansion-Card) 🫡.
