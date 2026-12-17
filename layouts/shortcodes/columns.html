@@ -1,0 +1,12 @@
+{{ $parts := split .Inner "|||" }}
+{{ $ratio := split (.Get "ratio" | default "1:1") ":" }}
+{{ $gap := .Get "gap" | default "2rem" }}
+{{ $basis := .Get "basis" | default "250px" }}
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: {{ $gap | safeCSS }}; margin: 1.5rem 0;">
+  {{- range $i, $part := $parts }}
+  {{- $grow := index $ratio $i | default "1" }}
+  <div style="flex: {{ $grow | safeCSS }} 1 {{ $basis | safeCSS }}; min-width: 0;">
+    {{ $.Page.RenderString (dict "display" "block") $part }}
+  </div>
+  {{- end }}
+</div>

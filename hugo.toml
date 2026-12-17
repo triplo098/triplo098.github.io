@@ -39,7 +39,7 @@ theme = "hugo-blog-awesome"
     weight = 30
 
 [params]
-  sitename = "triplo"
+  sitename = "Piotr Koronczok"
   defaultColor = "dark"            # dark, light or auto
   description = "Embedded projects and experiments"
   mainSections = ['posts']
@@ -50,10 +50,10 @@ theme = "hugo-blog-awesome"
   rssFeedDescription = "summary"   # or "full"
 
   [params.author]
-    avatar = "avatar.jpg"          # file goes in assets/; skipped silently if missing
-    intro = "Maker projects"
-    name = "triplo"
-    description = "written up as I build them"
+    avatar = "avatar.png"          # file goes in assets/; skipped silently if missing
+    intro = "Piotr Koronczok"
+    name = "Piotr Koronczok"
+    description = "Maker blog about projects that I've built"
 
   [params.webmanifest]
     name = "sitename"
@@ -69,10 +69,20 @@ theme = "hugo-blog-awesome"
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/triplo098"
+  
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/piotr-koronczok/"
 
   [[params.socialIcons]]
     name = "Rss"
     url = "/index.xml"
+  
+  
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:piotr.koronczok@gmail.com"
+
 
 [caches]
   [caches.images]
